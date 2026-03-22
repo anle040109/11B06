@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nơi buôn bán kỉ niệm 11B6 🤩 | Official Store</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div id="age-gate">
+  <div class="gate-card">
+    <div class="icon-lock">🔒</div>
+    <h2>Xác thực Truy cập</h2>
+    <p class="subtitle">Web cho trai xinh gái đẹp 11B06</p>
+    <div class="input-group">
+      <input type="number" id="age" placeholder="Cho xin cái tuổi" autocomplete="off">
+    </div>
+    <button onclick="checkAge()" id="age-btn">Xác nhận</button>
+
+    <div id="pass-section" style="display:none; margin-top: 20px;">
+      <div class="input-group">
+        <input type="password" id="pass" placeholder="Pass đey fen" autocomplete="new-password">
+      </div>
+      <button onclick="checkPass()" id="pass-btn">Vào Shop</button>
+    </div>
+    <p id="warning" class="error-msg"></p>
+  </div>
+</div>
+
+<div id="main-web" style="display:none;">
+  <header>
+    <div class="header-content">
+      <h1>📸 Collection <span class="gradient-text">11B06</span></h1>
+      <p>“Lưu giữ thanh xuân qua từng tấm ảnh”</p>
+    </div>
+  </header>
+
+  <div class="container">
+    <div id="products-grid"></div>
+
+    <div class="cart-sidebar">
+      <div class="cart-box">
+        <div class="cart-header">
+          <h2>🛍️ Giỏ hàng</h2>
+          <span id="cart-count">0</span>
+        </div>
+        <ul id="cart"></ul>
+        <div class="cart-total">
+          <div class="total-row">
+            <span>Tổng cộng:</span>
+            <span id="total">0đ</span>
+          </div>
+        </div>
+
+        <div class="payment-box">
+          <div class="bank-card">
+            <p>🏦 MB Bank: <b>0931024139</b></p>
+            <p>Nội dung: <i>Tên + Mã Nam Thần</i></p>
+          </div>
+          <input type="text" id="name" placeholder="Tên khách hàng..." autocomplete="name">
+          <button class="checkout-btn" onclick="checkout()">Chốt đơn & Lấy Link</button>
+          <button class="history-btn" onclick="toggleHistory()">📜 Xem lịch sử đơn</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="history-modal" class="modal">
+  <div class="modal-content large">
+    <span class="close-modal" onclick="closeHistory()">×</span>
+    <h2>📜 Nhật ký mua hàng</h2>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Khách</th>
+            <th>Sản phẩm</th>
+            <th>Tổng</th>
+            <th>Thời gian</th>
+          </tr>
+        </thead>
+        <tbody id="history-body"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div id="checkout-modal" class="modal">
+  <div class="modal-content">
+    <span class="close-modal" onclick="closeModal()">×</span>
+    <div class="success-icon">✅</div>
+    <h2>Chốt đơn thành công!</h2>
+    <p id="modal-customer"></p>
+    <div class="divider"></div>
+    <p style="font-weight: bold; margin-bottom: 10px;">Link ảnh của bạn:</p>
+    <ul id="modal-links" class="links-list"></ul>
+    <button onclick="closeModal()" class="primary-btn">Xong</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+<div id="image-modal" class="modal" onclick="closeImage()">
+  <span class="close-modal" style="color: white; font-size: 40px;">&times;</span>
+  <img id="img-zoomed" style="max-width: 90%; max-height: 90%; border-radius: 10px; box-shadow: 0 0 20px rgba(0,0,0,0.5);">
+</div>
+</body>
+</html>
